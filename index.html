@@ -83,91 +83,97 @@
                 </div>
                 <div class="hero-image">
                     <div class="phone-mockup">
-                        <div class="phone-screen">
-                            <div class="status-bar">
-                                <span class="time">12:03</span>
-                            </div>
-                            <div class="app-header-top">
-                                <button class="back-btn">
-                                    <i class="fas fa-chevron-left"></i>
-                                </button>
-                                <img src="assets/logo.jpg" alt="Houserite Logo" class="app-logo">
-                                <span class="app-title">Houserite</span>
-                                <div class="header-buttons">
-                                    <button class="refresh-btn">
-                                        <i class="fas fa-redo"></i>
-                                    </button>
-                                    <button class="menu-btn">
-                                        <i class="fas fa-ellipsis-v"></i>
-                                    </button>
-                                </div>
-                                <div class="search-bar">
-                                    <i class="fas fa-search"></i>
-                                    <input type="text" placeholder="Search properties...">
-                                </div>
-                                <button class="filter-btn">
-                                    <i class="fas fa-sliders-h"></i> Filters
-                                </button>
-                                <div class="welcome-section">
-                                    <h3>Welcome, User! 👋</h3>
-                                    <p>Find your dream home today</p>
-                                </div>
-                                <div class="featured-section">
-                                    <h4>Featured Listings</h4>
-                                    <div class="featured-property">
-                                        <div class="property-image-featured"></div>
-                                        <div class="property-info">
-                                            <div class="price-tag">₦42,000,000</div>
-                                            <div class="property-title">3 bedroom duplex</div>
-                                            <div class="property-meta">ID: 3DDA</div>
-                                            <div class="property-location">Epe</div>
+                        <div class="phone-screen" id="phoneScreen">
+                            <div class="carousel-track" id="carouselTrack">
+                                <!-- Slide 1: App Home Screen -->
+                                <div class="carousel-slide">
+                                    <div class="status-bar">
+                                        <span class="time">12:03</span>
+                                    </div>
+                                    <div class="app-header-top">
+                                        <button class="back-btn">
+                                            <i class="fas fa-chevron-left"></i>
+                                        </button>
+                                        <img src="assets/logo.jpg" alt="Houserite Logo" class="app-logo">
+                                        <span class="app-title">Houserite</span>
+                                        <div class="header-buttons">
+                                            <button class="refresh-btn">
+                                                <i class="fas fa-redo"></i>
+                                            </button>
+                                            <button class="menu-btn">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </button>
                                         </div>
-                                        <span class="sale-badge">Pre Sale</span>
-                                    </div>
-                                    <div class="featured-property">
-                                        <div class="property-image-featured"></div>
-                                        <div class="property-info">
-                                            <div class="price-tag">₦28,500,000</div>
-                                            <div class="property-title">4 bedroom apartment</div>
-                                            <div class="property-meta">ID: 4APT</div>
-                                            <div class="property-location">Lagos</div>
+                                        <div class="search-bar">
+                                            <i class="fas fa-search"></i>
+                                            <input type="text" placeholder="Search properties...">
                                         </div>
-                                        <span class="sale-badge sale-badge-2">For Rent</span>
-                                    </div>
-                                    <div class="featured-property">
-                                        <div class="property-image-featured"></div>
-                                        <div class="property-info">
-                                            <div class="price-tag">₦15,500,000</div>
-                                            <div class="property-title">2 bedroom townhouse</div>
-                                            <div class="property-meta">ID: 2THM</div>
-                                            <div class="property-location">Ikeja</div>
+                                        <button class="filter-btn">
+                                            <i class="fas fa-sliders-h"></i> Filters
+                                        </button>
+                                        <div class="welcome-section">
+                                            <h3>Welcome, User! 👋</h3>
+                                            <p>Find your dream home today</p>
                                         </div>
-                                        <span class="sale-badge sale-badge-3">Hot Deal</span>
+                                        <div class="featured-section">
+                                            <h4>Featured Listings</h4>
+                                            <div class="featured-property">
+                                                <div class="property-image-featured"></div>
+                                                <div class="property-info">
+                                                    <div class="price-tag">₦42,000,000</div>
+                                                    <div class="property-title">3 bedroom duplex</div>
+                                                    <div class="property-meta">ID: 3DDA</div>
+                                                    <div class="property-location">Epe</div>
+                                                </div>
+                                                <span class="sale-badge">Pre Sale</span>
+                                            </div>
+                                            <div class="featured-property">
+                                                <div class="property-image-featured"></div>
+                                                <div class="property-info">
+                                                    <div class="price-tag">₦28,500,000</div>
+                                                    <div class="property-title">4 bedroom apartment</div>
+                                                    <div class="property-meta">ID: 4APT</div>
+                                                    <div class="property-location">Lagos</div>
+                                                </div>
+                                                <span class="sale-badge sale-badge-2">For Rent</span>
+                                            </div>
+                                            <div class="featured-property">
+                                                <div class="property-image-featured"></div>
+                                                <div class="property-info">
+                                                    <div class="price-tag">₦15,500,000</div>
+                                                    <div class="property-title">2 bedroom townhouse</div>
+                                                    <div class="property-meta">ID: 2THM</div>
+                                                    <div class="property-location">Ikeja</div>
+                                                </div>
+                                                <span class="sale-badge sale-badge-3">Hot Deal</span>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                            </div>
-                            <div class="app-header-bottom">
-                                <div class="bottom-nav">
-                                    <div class="nav-item active">
-                                        <i class="fas fa-home"></i>
-                                        <p>Home</p>
-                                    </div>
-                                    <div class="nav-item">
-                                        <i class="fas fa-bookmark"></i>
-                                        <p>Saved</p>
-                                    </div>
-                                    <div class="nav-item">
-                                        <i class="fas fa-comment"></i>
-                                        <p>Messages</p>
-                                    </div>
-                                    <div class="nav-item">
-                                        <i class="fas fa-user"></i>
-                                        <p>Profile</p>
+                                    <div class="app-header-bottom">
+                                        <div class="bottom-nav">
+                                            <div class="nav-item active">
+                                                <i class="fas fa-home"></i>
+                                                <p>Home</p>
+                                            </div>
+                                            <div class="nav-item">
+                                                <i class="fas fa-bookmark"></i>
+                                                <p>Saved</p>
+                                            </div>
+                                            <div class="nav-item">
+                                                <i class="fas fa-comment"></i>
+                                                <p>Messages</p>
+                                            </div>
+                                            <div class="nav-item">
+                                                <i class="fas fa-user"></i>
+                                                <p>Profile</p>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                    <div class="carousel-dots" id="carouselDots"></div>
                 </div>
             </div>
         </div>
