@@ -123,6 +123,31 @@ body {
     min-height: 100vh;
     display: flex;
     align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(0, 82, 204, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 82, 204, 0.05) 0%, transparent 50%);
+    animation: backgroundFloat 15s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes backgroundFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(20px);
+    }
 }
 
 .hero-content {
@@ -130,6 +155,8 @@ body {
     grid-template-columns: 1fr 1fr;
     gap: 3rem;
     align-items: center;
+    position: relative;
+    z-index: 1;
 }
 
 .hero-text {
@@ -142,6 +169,19 @@ body {
     color: var(--primary-color);
     font-weight: 600;
     font-size: 0.95rem;
+    animation: fadeInDown 0.8s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .hero h1 {
@@ -149,10 +189,46 @@ body {
     font-weight: 700;
     line-height: 1.2;
     color: var(--text-dark);
+    animation: slideInLeft 1s ease forwards;
+    opacity: 0;
+    animation-delay: 0.2s;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 .highlight {
-    color: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    50% {
+        background: linear-gradient(45deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    100% {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
 }
 
 .hero p {
@@ -160,6 +236,20 @@ body {
     color: var(--text-light);
     margin-bottom: 2rem;
     line-height: 1.8;
+    animation: fadeInUp 1s ease forwards;
+    opacity: 0;
+    animation-delay: 0.4s;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Hero Values Section */
@@ -192,6 +282,9 @@ body {
     gap: 1rem;
     margin-bottom: 3rem;
     flex-wrap: wrap;
+    animation: fadeInUp 1s ease forwards;
+    opacity: 0;
+    animation-delay: 0.6s;
 }
 
 .download-btn {
@@ -205,11 +298,49 @@ body {
     color: var(--text-dark);
     transition: all 0.3s;
     font-size: 1rem;
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+    animation: buttonFloat 2.5s ease-in-out infinite;
+    box-shadow: 0 4px 15px rgba(0, 82, 204, 0.1);
+}
+
+@keyframes buttonFloat {
+    0%, 100% {
+        transform: translateY(0px);
+        box-shadow: 0 4px 15px rgba(0, 82, 204, 0.1);
+    }
+    50% {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 82, 204, 0.2);
+    }
+}
+
+.download-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shimmerEffect 2s infinite;
+}
+
+@keyframes shimmerEffect {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
 }
 
 .download-btn:hover {
     border-color: var(--primary-color);
-    background-color: rgba(0, 82, 204, 0.05);
+    background-color: rgba(0, 82, 204, 0.08);
+    box-shadow: 0 10px 35px rgba(0, 82, 204, 0.25);
+    transform: translateY(-8px);
 }
 
 .download-btn i {
