@@ -992,7 +992,7 @@ body {
     }
 
     .hero-image {
-        order: -1;
+        margin-top: 2rem;
     }
 
     .phone-mockup {
