@@ -59,7 +59,7 @@ body {
     gap: 0.5rem;
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--text-dark);
+    color: var(--primary-color);
     text-decoration: none;
 }
 
@@ -77,14 +77,14 @@ body {
 }
 
 .nav-menu a {
-    color: var(--text-color);
+    color: var(--primary-color);
     text-decoration: none;
     font-weight: 500;
     transition: var(--transition);
 }
 
 .nav-menu a:hover {
-    color: var(--primary-color);
+    color: var(--primary-dark);
 }
 
 .cta-button {
@@ -269,8 +269,8 @@ body {
 }
 
 .phone-mockup {
-    aspect-ratio: 9/21;
-    max-width: 360px;
+    aspect-ratio: 15/30;
+    max-width: 500px;
     background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
     border-radius: 40px;
     padding: 12px;
@@ -996,7 +996,7 @@ body {
     }
 
     .phone-mockup {
-        max-width: 300px;
+        max-width: 400px;
         margin: 0 auto;
     }
 
