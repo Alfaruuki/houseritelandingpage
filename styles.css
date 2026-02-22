@@ -1723,6 +1723,11 @@ body {
 
     .hero-content {
         grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-text {
+        align-items: center;
     }
 
     .hero h1 {
@@ -1781,6 +1786,11 @@ body {
 @media (max-width: 480px) {
     .logo span {
         display: none;
+    }
+
+    .hero-text {
+        align-items: center;
+        text-align: center;
     }
 
     .hero h1 {
