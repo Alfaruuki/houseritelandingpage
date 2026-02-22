@@ -225,4 +225,9 @@ style.textContent = `
 document.head.appendChild(style);
 
 // Initialize blogs on page load
-document.addEventListener('DOMContentLoaded', loadBlogs);
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadBlogs);
+} else {
+    // DOM is already loaded, call immediately
+    loadBlogs();
+}
