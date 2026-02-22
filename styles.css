@@ -1723,12 +1723,17 @@ body {
 
     .hero-content {
         grid-template-columns: 1fr;
-        padding-right: 1rem;
+        padding-right: 0;
     }
 
     .hero-text {
         align-items: flex-start;
         padding-left: 0;
+        padding-right: 0;
+    }
+
+    .hero-image {
+        padding-right: 1.5rem;
     }
 
     .hero h1 {
@@ -1742,7 +1747,7 @@ body {
     .phone-mockup {
         max-width: 400px;
         margin: 0 auto;
-        margin-right: 1rem;
+        margin-right: 1.5rem;
     }
 
     .features h2,
@@ -1793,7 +1798,11 @@ body {
     .hero-text {
         align-items: flex-start;
         padding-left: 0;
-        padding-right: 1.5rem;
+        padding-right: 0;
+    }
+
+    .hero-image {
+        padding-right: 2rem;
     }
 
     .hero-badge {
@@ -1809,7 +1818,7 @@ body {
     }
 
     .phone-mockup {
-        margin-right: 1.5rem;
+        margin-right: 2rem;
     }
 
     .features-grid,
