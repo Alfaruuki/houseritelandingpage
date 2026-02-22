@@ -1734,7 +1734,7 @@ body {
     .hero-text {
         align-items: flex-start;
         padding-left: 0;
-        padding-right: 0;
+        padding-right: 2rem;
     }
 
     .hero-image {
@@ -1808,7 +1808,7 @@ body {
     .hero-text {
         align-items: flex-start;
         padding-left: 0;
-        padding-right: 0;
+        padding-right: 2.5rem;
     }
 
     .hero-image {
