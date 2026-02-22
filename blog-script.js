@@ -231,3 +231,6 @@ if (document.readyState === 'loading') {
     // DOM is already loaded, call immediately
     loadBlogs();
 }
+
+// Also call it right now in case DOM is ready
+loadBlogs();
