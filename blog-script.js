@@ -1,11 +1,96 @@
-// Blog Filtering
+// Blog management variables
+let allBlogs = [];
+let filteredBlogs = [];
 const filterButtons = document.querySelectorAll('.filter-btn');
-const blogCards = document.querySelectorAll('.blog-card');
 const blogGrid = document.getElementById('blogGrid');
 const loadMoreBtn = document.getElementById('loadMoreBtn');
 let visibleCards = 6;
+let currentCategory = 'all';
 
-// Filter functionality
+// Load blogs from database on page load
+async function loadBlogs() {
+    try {
+        console.log('📥 Loading blogs from database...');
+        const response = await fetch('https://houseapp-871194659701.europe-west1.run.app/api/v1/blogs?limit=100');
+        
+        if (!response.ok) {
+            throw new Error(`Failed to fetch blogs: ${response.status}`);
+        }
+        
+        allBlogs = await response.json();
+        console.log(`✅ Loaded ${allBlogs.length} blogs from database`);
+        
+        // Render initial blogs
+        filterBlogs('all');
+    } catch (error) {
+        console.error('❌ Error loading blogs:', error);
+        blogGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #999;">Failed to load blog posts. Please try again later.</p>';
+    }
+}
+
+// Render blog cards dynamically
+function renderBlogCards(blogs) {
+    blogGrid.innerHTML = '';
+    
+    blogs.forEach((blog, index) => {
+        const card = document.createElement('article');
+        card.className = 'blog-card';
+        card.setAttribute('data-category', blog.category || 'general');
+        card.style.display = index < visibleCards ? 'block' : 'none';
+        
+        const date = new Date(blog.created_at).toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+        });
+        
+        card.innerHTML = `
+            <div class="blog-image">
+                <img src="${blog.featured_image || 'assets/placeholder.jpg'}" alt="${blog.title}" onerror="this.src='assets/placeholder.jpg'">
+                <span class="blog-category">${formatCategory(blog.category)}</span>
+            </div>
+            <div class="blog-content">
+                <h3>${blog.title}</h3>
+                <p>${blog.description}</p>
+                <div class="blog-meta">
+                    <span class="blog-date"><i class="fas fa-calendar"></i> ${date}</span>
+                    <span class="blog-read-time"><i class="fas fa-clock"></i> ${blog.read_time || 5} min read</span>
+                </div>
+                <a href="#" class="read-more" onclick="viewBlog('${blog.id}'); return false;">Read Article <i class="fas fa-arrow-right"></i></a>
+            </div>
+        `;
+        
+        blogGrid.appendChild(card);
+    });
+    
+    updateLoadMoreButton(blogs);
+}
+
+// Format category for display
+function formatCategory(category) {
+    const categoryMap = {
+        'buying': 'Buying Guide',
+        'investing': 'Investment Tips',
+        'neighborhoods': 'Neighborhoods'
+    };
+    return categoryMap[category] || category;
+}
+
+// Filter blogs by category
+function filterBlogs(category) {
+    currentCategory = category;
+    
+    if (category === 'all') {
+        filteredBlogs = [...allBlogs];
+    } else {
+        filteredBlogs = allBlogs.filter(blog => blog.category === category);
+    }
+    
+    visibleCards = 6;
+    renderBlogCards(filteredBlogs);
+}
+
+// Filter button event listeners
 filterButtons.forEach(button => {
     button.addEventListener('click', () => {
         const filter = button.getAttribute('data-filter');
@@ -14,66 +99,76 @@ filterButtons.forEach(button => {
         filterButtons.forEach(btn => btn.classList.remove('active'));
         button.classList.add('active');
         
-        // Filter cards with animation
-        blogCards.forEach(card => {
-            card.style.animation = 'fadeOut 0.3s ease-out';
-            
-            setTimeout(() => {
-                if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                    card.style.display = 'block';
-                    card.style.animation = 'fadeIn 0.3s ease-in';
-                } else {
-                    card.style.display = 'none';
-                }
-            }, 150);
-        });
-        
-        // Reset load more button
-        visibleCards = 6;
-        updateLoadMoreButton();
+        // Filter with animation
+        filterBlogs(filter);
     });
 });
 
 // Load More functionality
-loadMoreBtn?.addEventListener('click', () => {
-    visibleCards += 3;
-    updateLoadMoreButton();
-});
+if (loadMoreBtn) {
+    loadMoreBtn.addEventListener('click', () => {
+        visibleCards += 3;
+        const cards = blogGrid.querySelectorAll('.blog-card');
+        
+        cards.forEach((card, index) => {
+            if (index < visibleCards) {
+                card.style.display = 'block';
+                card.style.animation = 'fadeIn 0.3s ease-in';
+            }
+        });
+        
+        updateLoadMoreButton(filteredBlogs);
+    });
+}
 
-function updateLoadMoreButton() {
-    const visibleCount = Array.from(blogCards).filter(card => card.style.display !== 'none').length;
-    loadMoreBtn.style.display = visibleCount <= visibleCards ? 'none' : 'block';
+function updateLoadMoreButton(blogs) {
+    if (loadMoreBtn) {
+        loadMoreBtn.style.display = visibleCards >= blogs.length ? 'none' : 'block';
+    }
 }
 
 // Blog Search
 const blogSearchForm = document.getElementById('blogSearchForm');
 const blogSearch = document.getElementById('blogSearch');
 
-blogSearchForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const searchTerm = blogSearch.value.toLowerCase();
-    
-    blogCards.forEach(card => {
-        const title = card.querySelector('h3').textContent.toLowerCase();
-        const description = card.querySelector('p').textContent.toLowerCase();
+if (blogSearchForm) {
+    blogSearchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const searchTerm = blogSearch.value.toLowerCase();
         
-        if (title.includes(searchTerm) || description.includes(searchTerm) || searchTerm === '') {
-            card.style.display = 'block';
-            card.style.animation = 'fadeIn 0.3s ease-in';
-        } else {
-            card.style.display = 'none';
+        if (searchTerm === '') {
+            filterBlogs(currentCategory);
+            return;
         }
+        
+        const searchResults = allBlogs.filter(blog => 
+            blog.title.toLowerCase().includes(searchTerm) ||
+            blog.description.toLowerCase().includes(searchTerm) ||
+            blog.content.toLowerCase().includes(searchTerm)
+        );
+        
+        visibleCards = 6;
+        renderBlogCards(searchResults);
     });
-});
+}
 
-// Mobile menu toggle (from main script)
+// View individual blog
+function viewBlog(blogId) {
+    console.log('Viewing blog:', blogId);
+    // TODO: Implement blog detail page or modal
+    alert('Blog detail page coming soon!');
+}
+
+// Mobile menu toggle
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('navLinks');
 
-hamburger?.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    hamburger.classList.toggle('active');
-});
+if (hamburger) {
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        hamburger.classList.toggle('active');
+    });
+}
 
 // Close menu when clicking outside
 document.addEventListener('click', (e) => {
@@ -83,7 +178,7 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// Newsletter form handler (reuse from main script)
+// Newsletter form handler
 const newsletterForm = document.getElementById('newsletterForm');
 if (newsletterForm) {
     newsletterForm.addEventListener('submit', async (e) => {
@@ -97,7 +192,7 @@ if (newsletterForm) {
             button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing...';
             button.disabled = true;
             
-            console.log('✅ Blog newsletter signup:', email);
+            console.log('✅ Newsletter signup:', email);
             
             button.innerHTML = '✓ Subscribed!';
             button.style.background = '#4caf50';
@@ -110,7 +205,7 @@ if (newsletterForm) {
             }, 3000);
             
         } catch (error) {
-            console.log('Newsletter signup error:', error.message);
+            console.error('Newsletter signup error:', error.message);
         }
     });
 }
@@ -128,3 +223,6 @@ style.textContent = `
     }
 `;
 document.head.appendChild(style);
+
+// Initialize blogs on page load
+document.addEventListener('DOMContentLoaded', loadBlogs);
