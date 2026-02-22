@@ -1721,6 +1721,11 @@ body {
         display: flex;
     }
 
+    .hero {
+        padding: 4rem 1rem;
+        padding-right: 3rem;
+    }
+
     .hero-content {
         grid-template-columns: 1fr;
         padding-right: 0;
@@ -1793,6 +1798,11 @@ body {
 @media (max-width: 480px) {
     .logo span {
         display: none;
+    }
+
+    .hero {
+        padding: 3rem 0.75rem;
+        padding-right: 3.5rem;
     }
 
     .hero-text {
