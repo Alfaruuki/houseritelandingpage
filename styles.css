@@ -1727,6 +1727,7 @@ body {
 
     .hero-text {
         align-items: flex-start;
+        padding-left: 1rem;
     }
 
     .hero h1 {
@@ -1789,6 +1790,7 @@ body {
 
     .hero-text {
         align-items: flex-start;
+        padding-left: 1.5rem;
     }
 
     .hero-badge {
