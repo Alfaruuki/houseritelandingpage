@@ -1618,6 +1618,99 @@ body {
     color: rgba(255, 255, 255, 0.8);
 }
 
+/* Touch-Friendly Optimizations */
+@media (max-width: 1024px) {
+    /* Larger tap targets for mobile (minimum 44-48px) */
+    button,
+    .cta-button,
+    .download-btn,
+    .nav-link,
+    a[role="button"] {
+        min-height: 48px;
+        min-width: 48px;
+        padding: 0.75rem 1.5rem;
+    }
+    
+    /* Touch-optimized spacing */
+    .nav-menu li {
+        padding: 1rem 0;
+    }
+    
+    .features-card,
+    .step-card,
+    .testimonial-card,
+    .blog-card {
+        margin-bottom: 1.5rem;
+    }
+    
+    /* Better finger-friendly padding for clickable elements */
+    a {
+        padding: 0.5rem;
+        margin: 0.25rem;
+    }
+    
+    /* Increase form input sizes */
+    input,
+    textarea,
+    select {
+        min-height: 44px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+}
+
+/* Call Button Styling */
+.call-button {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: var(--white);
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+}
+
+.call-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 82, 204, 0.3);
+}
+
+.call-button i {
+    font-size: 0.95rem;
+}
+
+/* Mobile Device Optimizations */
+@media (max-width: 768px) {
+    body.is-mobile {
+        /* Optimize spacing on mobile */
+        --spacing-multiplier: 1.1;
+    }
+    
+    /* Make platform buttons full width on small screens */
+    .platform-btn {
+        width: 100%;
+        display: block;
+        margin: 1rem 0;
+    }
+    
+    /* Call button enhanced on mobile */
+    .call-button {
+        width: 100%;
+        justify-content: center;
+        padding: 0.9rem 1.5rem;
+        font-size: 1.05rem;
+    }
+    
+    /* Phone links on mobile */
+    a[href^="tel:"] {
+        color: var(--primary-color);
+        font-weight: 600;
+    }
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .nav-menu {

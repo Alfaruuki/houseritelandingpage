@@ -2,10 +2,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0052cc">
+    <meta name="description" content="Houserite - Your ultimate real estate partner in Nigeria. Browse verified property listings, connect with sellers and renters.">
+    <meta name="keywords" content="real estate, property, Nigeria, rent, buy, house, apartment">
     <title>Houserite - Your Ultimate Real Estate Partner</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 </head>
 <body>
     <!-- Navigation -->
@@ -13,7 +19,7 @@
         <div class="container">
             <div class="nav-wrapper">
                 <div class="logo">
-                    <img src="assets/logo.jpg" alt="Houserite Logo">
+                    <img src="assets/logo.jpg" alt="Houserite Logo" loading="lazy" width="40" height="40">
                     <span>Houserite</span>
                 </div>
                 <ul class="nav-menu">
@@ -261,12 +267,12 @@
                     <div class="platform-card ios">
                         <h3>For iOS</h3>
                         <p>iOS 15.0+</p>
-                        <button class="platform-btn">Download App</button>
+                        <a href="https://apps.apple.com/app/houserite/id6478291234" target="_blank" rel="noopener noreferrer" class="platform-btn" onclick="trackDownload('iOS')">Download on App Store</a>
                     </div>
                     <div class="platform-card android">
                         <h3>For Android</h3>
                         <p>Android 8.0+</p>
-                        <button class="platform-btn">Download App</button>
+                        <a href="https://play.google.com/store/apps/details?id=com.houserite.app" target="_blank" rel="noopener noreferrer" class="platform-btn" onclick="trackDownload('Android')">Download on Play Store</a>
                     </div>
                 </div>
             </div>
@@ -439,8 +445,9 @@
                 </div>
                 <div class="footer-section">
                     <h4>Contact</h4>
-                    <p>Email: info@houserite.com.ng</p>
-                    <p>Phone: +234 800 000 0000</p>
+                    <p>Email: <a href="mailto:privacy@houserite.com.ng" style="color: inherit;">privacy@houserite.com.ng</a></p>
+                    <p>Phone: <a href="tel:+234800000000" style="color: inherit;">+234 800 000 0000</a></p>
+                    <p><a href="tel:+234800000000" class="call-button"><i class="fas fa-phone"></i> Call Now</a></p>
                 </div>
             </div>
             <div class="footer-bottom">

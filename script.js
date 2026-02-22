@@ -138,3 +138,98 @@ const countOnScroll = () => {
 };
 
 window.addEventListener('scroll', countOnScroll);
+/* Mobile Detection and Optimization */
+const isMobile = () => {
+    return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+};
+
+const isTablet = () => {
+    return /iPad|Android(?!.*Mobile)/i.test(navigator.userAgent);
+};
+
+const getDeviceType = () => {
+    if (isMobile() && !isTablet()) return 'mobile';
+    if (isTablet()) return 'tablet';
+    return 'desktop';
+};
+
+// Store device type in session storage for tracking
+if (!sessionStorage.getItem('deviceType')) {
+    sessionStorage.setItem('deviceType', getDeviceType());
+}
+
+// Optimize UI for mobile devices
+const optimizeForMobile = () => {
+    if (!isMobile()) return;
+    
+    // Enhance touch targets
+    document.documentElement.style.fontSize = '16px'; // Prevent iOS zoom on input focus
+    
+    // Add touch-friendly class to body
+    document.body.classList.add('is-mobile');
+    
+    // Optimize download buttons for mobile
+    const downloadBtns = document.querySelectorAll('.platform-btn, .download-btn');
+    downloadBtns.forEach(btn => {
+        btn.style.padding = '0.9rem 1.8rem';
+        btn.style.fontSize = '1rem';
+    });
+};
+
+// Track download clicks
+const trackDownload = (platform) => {
+    const deviceType = sessionStorage.getItem('deviceType') || 'unknown';
+    console.log(`Download tracked: ${platform} on ${deviceType}`);
+    
+    // Send analytics event (if using Google Analytics, Mixpanel, etc.)
+    if (window.gtag) {
+        gtag('event', 'download_click', {
+            'platform': platform,
+            'device_type': deviceType,
+            'timestamp': new Date().toISOString()
+        });
+    }
+};
+
+// Initialize mobile optimizations on load
+document.addEventListener('DOMContentLoaded', optimizeForMobile);
+
+// Detect orientation changes on mobile
+if (window.matchMedia('(max-width: 768px)').matches) {
+    window.addEventListener('orientationchange', () => {
+        setTimeout(() => {
+            // Adjust layout on orientation change
+            document.body.classList.toggle('portrait', window.orientation === 0 || window.orientation === 180);
+            document.body.classList.toggle('landscape', window.orientation === 90 || window.orientation === -90);
+        }, 100);
+    });
+}
+
+// Add touch event support for carousel
+if (isMobile()) {
+    const carouselTrack = document.getElementById('carouselTrack');
+    if (carouselTrack) {
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        carouselTrack.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, false);
+        
+        carouselTrack.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, false);
+        
+        const handleSwipe = () => {
+            if (touchEndX < touchStartX - 50) {
+                // Swiped left - next slide (handled by CSS animation)
+                console.log('Swiped left');
+            }
+            if (touchEndX > touchStartX + 50) {
+                // Swiped right - previous slide (handled by CSS animation)
+                console.log('Swiped right');
+            }
+        };
+    }
+}
