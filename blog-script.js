@@ -27,9 +27,71 @@ async function loadBlogs() {
         
         // Render initial blogs
         filterBlogs('all');
+        
+        // SETUP EVENT LISTENERS - MUST BE AFTER DOM ELEMENTS LOADED
+        setupEventListeners();
     } catch (error) {
         console.error('❌ Error loading blogs:', error);
         blogGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #999;">Failed to load blog posts. Please try again later.</p>';
+    }
+}
+
+// Setup all event listeners AFTER DOM is ready
+function setupEventListeners() {
+    // Filter button event listeners
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const filter = button.getAttribute('data-filter');
+            
+            // Update active button
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            
+            // Filter with animation
+            filterBlogs(filter);
+        });
+    });
+
+    // Load More functionality
+    if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => {
+            visibleCards += 3;
+            const cards = blogGrid.querySelectorAll('.blog-card');
+            
+            cards.forEach((card, index) => {
+                if (index < visibleCards) {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeIn 0.3s ease-in';
+                }
+            });
+            
+            updateLoadMoreButton(filteredBlogs);
+        });
+    }
+
+    // Blog Search
+    const blogSearchForm = document.getElementById('blogSearchForm');
+    const blogSearch = document.getElementById('blogSearch');
+
+    if (blogSearchForm) {
+        blogSearchForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const searchTerm = blogSearch.value.toLowerCase();
+            
+            if (searchTerm === '') {
+                filterBlogs(currentCategory);
+                return;
+            }
+            
+            const searchResults = allBlogs.filter(blog => 
+                blog.title.toLowerCase().includes(searchTerm) ||
+                blog.description.toLowerCase().includes(searchTerm) ||
+                blog.content.toLowerCase().includes(searchTerm)
+            );
+            
+            visibleCards = 6;
+            renderBlogCards(searchResults);
+        });
     }
 }
 
@@ -95,36 +157,9 @@ function filterBlogs(category) {
     renderBlogCards(filteredBlogs);
 }
 
-// Filter button event listeners
-filterButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        const filter = button.getAttribute('data-filter');
-        
-        // Update active button
-        filterButtons.forEach(btn => btn.classList.remove('active'));
-        button.classList.add('active');
-        
-        // Filter with animation
-        filterBlogs(filter);
-    });
-});
+// Filter button event listeners - MOVED INSIDE loadBlogs() / setupEventListeners()
 
-// Load More functionality
-if (loadMoreBtn) {
-    loadMoreBtn.addEventListener('click', () => {
-        visibleCards += 3;
-        const cards = blogGrid.querySelectorAll('.blog-card');
-        
-        cards.forEach((card, index) => {
-            if (index < visibleCards) {
-                card.style.display = 'block';
-                card.style.animation = 'fadeIn 0.3s ease-in';
-            }
-        });
-        
-        updateLoadMoreButton(filteredBlogs);
-    });
-}
+// Load More functionality - MOVED INSIDE loadBlogs() / setupEventListeners()
 
 function updateLoadMoreButton(blogs) {
     if (loadMoreBtn) {
@@ -132,30 +167,7 @@ function updateLoadMoreButton(blogs) {
     }
 }
 
-// Blog Search
-const blogSearchForm = document.getElementById('blogSearchForm');
-const blogSearch = document.getElementById('blogSearch');
-
-if (blogSearchForm) {
-    blogSearchForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const searchTerm = blogSearch.value.toLowerCase();
-        
-        if (searchTerm === '') {
-            filterBlogs(currentCategory);
-            return;
-        }
-        
-        const searchResults = allBlogs.filter(blog => 
-            blog.title.toLowerCase().includes(searchTerm) ||
-            blog.description.toLowerCase().includes(searchTerm) ||
-            blog.content.toLowerCase().includes(searchTerm)
-        );
-        
-        visibleCards = 6;
-        renderBlogCards(searchResults);
-    });
-}
+// Blog Search - MOVED INSIDE loadBlogs() / setupEventListeners()
 
 // View individual blog
 function viewBlog(blogId) {
