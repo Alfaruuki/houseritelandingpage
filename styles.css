@@ -1723,16 +1723,10 @@ body {
 
     .hero-content {
         grid-template-columns: 1fr;
-        text-align: center;
     }
 
     .hero-text {
-        align-items: center;
-    }
-
-    .hero-badge {
-        text-align: left;
-        align-self: flex-start;
+        align-items: flex-start;
     }
 
     .hero h1 {
@@ -1794,13 +1788,11 @@ body {
     }
 
     .hero-text {
-        align-items: center;
-        text-align: center;
+        align-items: flex-start;
     }
 
     .hero-badge {
         text-align: left;
-        align-self: flex-start;
     }
 
     .hero h1 {
