@@ -127,7 +127,7 @@ function renderBlogCards(blogGrid, blogs) {
                     <span class="blog-date"><i class="fas fa-calendar"></i> ${date}</span>
                     <span class="blog-read-time"><i class="fas fa-clock"></i> ${blog.read_time || 5} min read</span>
                 </div>
-                <a href="#" class="read-more" onclick="alert('Blog detail page coming soon'); return false;">Read Article <i class="fas fa-arrow-right"></i></a>
+                <a href="blog-details.html?id=${blog.id}" class="read-more">Read Article <i class="fas fa-arrow-right"></i></a>
             </div>
         `;
         
