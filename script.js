@@ -140,7 +140,7 @@ const countOnScroll = () => {
 window.addEventListener('scroll', countOnScroll);
 
 /* Fetch Real-Time Stats from Cloud Run API */
-const CLOUD_RUN_API_URL = 'https://houserite-api-7h9k8z2x.run.app'; // Replace with your actual Cloud Run URL
+const CLOUD_RUN_API_URL = 'https://houseapp-871194659701.europe-west1.run.app';
 
 const fetchAndDisplayStats = async () => {
     try {
