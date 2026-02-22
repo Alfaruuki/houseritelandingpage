@@ -1730,6 +1730,11 @@ body {
         align-items: center;
     }
 
+    .hero-badge {
+        text-align: left;
+        align-self: flex-start;
+    }
+
     .hero h1 {
         font-size: 2.5rem;
     }
@@ -1791,6 +1796,11 @@ body {
     .hero-text {
         align-items: center;
         text-align: center;
+    }
+
+    .hero-badge {
+        text-align: left;
+        align-self: flex-start;
     }
 
     .hero h1 {
