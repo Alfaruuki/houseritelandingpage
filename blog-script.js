@@ -1,14 +1,19 @@
-// Blog management variables
+// Blog management variables - MOVED INTO FUNCTION TO LOAD AFTER DOM
 let allBlogs = [];
 let filteredBlogs = [];
-const filterButtons = document.querySelectorAll('.filter-btn');
-const blogGrid = document.getElementById('blogGrid');
-const loadMoreBtn = document.getElementById('loadMoreBtn');
+let filterButtons;
+let blogGrid;
+let loadMoreBtn;
 let visibleCards = 6;
 let currentCategory = 'all';
 
 // Load blogs from database on page load
 async function loadBlogs() {
+    // Initialize DOM elements NOW that page has loaded
+    filterButtons = document.querySelectorAll('.filter-btn');
+    blogGrid = document.getElementById('blogGrid');
+    loadMoreBtn = document.getElementById('loadMoreBtn');
+    
     try {
         console.log('📥 Loading blogs from database...');
         const response = await fetch('https://houseapp-871194659701.europe-west1.run.app/api/v1/blogs?limit=100');
