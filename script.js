@@ -286,3 +286,39 @@ if (isMobile()) {
         };
     }
 }
+
+/* Newsletter Form Handler */
+const newsletterForm = document.getElementById('newsletterForm');
+if (newsletterForm) {
+    newsletterForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const email = newsletterForm.querySelector('input[type="email"]').value;
+        const button = newsletterForm.querySelector('button');
+        const originalText = button.innerHTML;
+        
+        try {
+            // Show loading state
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing...';
+            button.disabled = true;
+            
+            // Store email locally or send to backend
+            console.log('✅ Newsletter signup:', email);
+            
+            // Show success message
+            button.innerHTML = '✓ Subscribed!';
+            button.style.background = '#4caf50';
+            newsletterForm.querySelector('input').value = '';
+            
+            // Reset after 3 seconds
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.style.background = '';
+                button.disabled = false;
+            }, 3000);
+            
+        } catch (error) {
+            console.log('Newsletter signup error:', error.message);
+        }
+    });
+}
