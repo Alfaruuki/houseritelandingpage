@@ -138,6 +138,59 @@ const countOnScroll = () => {
 };
 
 window.addEventListener('scroll', countOnScroll);
+
+/* Fetch Real-Time Stats from Cloud Run API */
+const CLOUD_RUN_API_URL = 'https://houserite-api-7h9k8z2x.run.app'; // Replace with your actual Cloud Run URL
+
+const fetchAndDisplayStats = async () => {
+    try {
+        // Fetch user count
+        const usersResponse = await fetch(`${CLOUD_RUN_API_URL}/api/v1/users/count`);
+        const usersData = await usersResponse.json();
+        
+        // Fetch properties count
+        const propertiesResponse = await fetch(`${CLOUD_RUN_API_URL}/api/v1/properties/count`);
+        const propertiesData = await propertiesResponse.json();
+        
+        // Update stats in download section
+        const downloadStats = document.querySelectorAll('.download-stats .stat h4');
+        
+        if (downloadStats.length >= 2) {
+            // Update active users
+            if (usersData.count) {
+                const userCount = Math.ceil(usersData.count / 1000) * 1000;
+                downloadStats[0].textContent = `${(userCount / 1000).toFixed(0)}k+`;
+            }
+            
+            // Update properties
+            if (propertiesData.count) {
+                downloadStats[1].textContent = `${propertiesData.count}+`;
+            }
+        }
+        
+        // Update hero section users count
+        const usersCount = document.querySelector('.users-count');
+        if (usersCount && usersData.count) {
+            const displayCount = Math.ceil(usersData.count / 1000) * 1000;
+            usersCount.textContent = `${(displayCount / 1000).toFixed(0)}k+`;
+        }
+        
+        console.log('✅ Stats loaded:', { users: usersData.count, properties: propertiesData.count });
+    } catch (error) {
+        console.log('⚠️ Using default stats:', error.message);
+    }
+};
+
+// Load stats on page ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fetchAndDisplayStats);
+} else {
+    fetchAndDisplayStats();
+}
+
+// Refresh stats every 5 minutes
+setInterval(fetchAndDisplayStats, 5 * 60 * 1000);
+
 /* Mobile Detection and Optimization */
 const isMobile = () => {
     return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
