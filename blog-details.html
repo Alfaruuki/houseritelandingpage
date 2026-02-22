@@ -11,45 +11,58 @@
         .blog-detail-header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 60px 20px;
-            margin-bottom: 40px;
-            min-height: 300px;
+            padding: 25px 40px;
+            margin-bottom: 20px;
+            height: 100px;
             display: flex;
             align-items: center;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .blog-detail-header .container {
             width: 100%;
+            max-width: 700px;
         }
 
         .blog-detail-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 20px;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
             line-height: 1.2;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
         }
 
         .blog-detail-meta {
             display: flex;
             flex-wrap: wrap;
-            gap: 30px;
-            font-size: 1rem;
-            margin-bottom: 20px;
+            gap: 20px;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #ffffff;
         }
 
         .blog-detail-meta span {
             display: flex;
             align-items: center;
             gap: 8px;
+            font-weight: 600;
         }
 
         .blog-detail-category {
             display: inline-block;
             background: rgba(255, 255, 255, 0.3);
-            padding: 8px 15px;
+            padding: 6px 12px;
             border-radius: 20px;
-            font-size: 0.85rem;
-            margin-top: 10px;
+            font-size: 0.8rem;
+            margin-top: 0;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            text-transform: uppercase;
         }
 
         .blog-detail-image {
@@ -260,26 +273,213 @@
             transform: translateY(-3px);
         }
 
+        .comments-section {
+            margin-top: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .comments-section h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .comments-count {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .comment-form {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            border: 1px solid #eee;
+        }
+
+        .comment-form h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .form-group-checkbox {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group-checkbox label {
+            margin: 0;
+            margin-left: 8px;
+            font-weight: 400;
+        }
+
+        .comment-form-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .comment-form-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .comment-form-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .comment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .comment-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+
+        .comment-author.anonymous {
+            font-style: italic;
+            color: #999;
+        }
+
+        .comment-date {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .comment-text {
+            color: #555;
+            line-height: 1.6;
+            margin: 0;
+            word-break: break-word;
+        }
+
+        .no-comments {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .no-comments i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .error-message-form {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .loading-comments {
+            text-align: center;
+            padding: 30px;
+            color: #667eea;
+        }
+
         @media (max-width: 768px) {
-            .blog-detail-title {
-                font-size: 1.8rem;
+            .comment-form {
+                padding: 20px;
             }
 
-            .blog-detail-image {
-                height: 250px;
+            .comment-item {
+                padding: 20px;
             }
 
-            .blog-detail-meta {
+            .comment-header {
                 flex-direction: column;
-                gap: 10px;
-            }
-
-            .blog-detail-body {
-                font-size: 1rem;
-            }
-
-            .blog-detail-body h2 {
-                font-size: 1.5rem;
+                align-items: flex-start;
+                gap: 3px;
             }
         }
     </style>
@@ -310,7 +510,6 @@
     <main class="blog-detail-container">
         <div class="blog-detail-header" id="blogHeader">
             <div class="container">
-                <a href="blog.html" class="back-button"><i class="fas fa-arrow-left"></i> Back to Blog</a>
                 <div id="headerContent" class="loading-spinner">
                     <i class="fas fa-spinner"></i> Loading article...
                 </div>
@@ -322,6 +521,16 @@
                 <i class="fas fa-spinner"></i> Loading article...
             </div>
         </article>
+
+        <!-- Comments Section -->
+        <section class="comments-section" id="commentsSection">
+            <div class="container">
+                <h2>Comments</h2>
+                <div id="commentsContent" class="loading-comments">
+                    <i class="fas fa-spinner"></i> Loading comments...
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
