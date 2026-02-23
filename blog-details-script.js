@@ -61,9 +61,8 @@ async function loadBlogDetails() {
         const blog = await response.json();
         console.log('✅ Blog loaded:', blog);
         
-        renderBlogDetail(blog);
+        renderBlogDetail(blog, blogId);
         loadRelatedBlogs(blog.category);
-        loadComments(blogId);
         
         // Update page title
         document.title = `${blog.title} | Houserite Blog`;
@@ -75,7 +74,7 @@ async function loadBlogDetails() {
 }
 
 // Render blog details
-function renderBlogDetail(blog) {
+function renderBlogDetail(blog, blogId) {
     const headerContent = document.getElementById('headerContent');
     const detailContent = document.getElementById('blogDetailContent');
     
@@ -141,16 +140,23 @@ function renderBlogDetail(blog) {
     detailContent.innerHTML = contentHTML;
     
     // Move comments section after footer (author info and share buttons)
-    const commentsSection = document.getElementById('commentsSection');
-    const footer = detailContent.querySelector('.blog-detail-footer');
-    if (footer && commentsSection) {
-        footer.parentNode.insertBefore(commentsSection, footer.nextSibling);
-    }
-    
-    // Load comments after DOM is updated
     setTimeout(() => {
-        loadComments();
-    }, 100);
+        const commentsSection = document.getElementById('commentsSection');
+        const footer = detailContent.querySelector('.blog-detail-footer');
+        if (footer && commentsSection) {
+            footer.parentNode.insertBefore(commentsSection, footer.nextSibling);
+        }
+        
+        // Attach form event listener for moved comments section
+        const commentForm = document.querySelector('#commentsSection form');
+        if (commentForm) {
+            commentForm.removeEventListener('submit', submitComment);
+            commentForm.addEventListener('submit', submitComment);
+        }
+        
+        // Load comments after repositioning
+        loadComments(blogId);
+    }, 0);
 }
 
 // Load related blogs
