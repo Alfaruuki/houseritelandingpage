@@ -467,6 +467,41 @@
             color: #667eea;
         }
 
+        .comment-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .like-btn {
+            background: none;
+            border: 1px solid #ddd;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #999;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .like-btn:hover {
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        .like-btn.liked {
+            background: #ff6b6b;
+            border-color: #ff6b6b;
+            color: white;
+        }
+
+        .likes-count {
+            font-weight: 600;
+        }
+
         @media (max-width: 768px) {
             .comment-form {
                 padding: 20px;
@@ -526,9 +561,32 @@
         <section class="comments-section" id="commentsSection">
             <div class="container">
                 <h2>Comments</h2>
+                
+                <!-- Comment Form -->
+                <div class="comment-form">
+                    <h3>Leave a Comment</h3>
+                    <form onsubmit="submitComment(event)">
+                        <div class="form-group">
+                            <label for="commenterText">Comment *</label>
+                            <textarea id="commenterText" placeholder="Share your thoughts..." maxlength="1000" required></textarea>
+                        </div>
+                        <button type="submit" class="comment-form-btn">
+                            <i class="fas fa-paper-plane"></i> Post Comment
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Comments Display -->
                 <div id="commentsContent" class="loading-comments">
                     <i class="fas fa-spinner"></i> Loading comments...
                 </div>
+            </div>
+        </section>
+
+        <!-- Footer Navigation -->
+        <section class="blog-footer-nav">
+            <div class="container">
+                <a href="blog.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Blog</a>
             </div>
         </section>
     </main>

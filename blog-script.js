@@ -126,13 +126,36 @@ function renderBlogCards(blogGrid, blogs) {
                 <div class="blog-meta">
                     <span class="blog-date"><i class="fas fa-calendar"></i> ${date}</span>
                     <span class="blog-read-time"><i class="fas fa-clock"></i> ${blog.read_time || 5} min read</span>
+                    <span class="blog-comments" id="comment-count-${blog.id}"><i class="fas fa-comments"></i> <span class="comment-number">0</span> comments</span>
                 </div>
                 <a href="blog-details.html?id=${blog.id}" class="read-more">Read Article <i class="fas fa-arrow-right"></i></a>
             </div>
         `;
         
+        // Load comment count for this blog
+        loadCommentCount(blog.id);
+        
         blogGrid.appendChild(card);
     });
+}
+
+// Load comment count for a blog
+async function loadCommentCount(blogId) {
+    try {
+        const response = await fetch('https://houseapp-871194659701.europe-west1.run.app/api/v1/blogs/' + blogId + '/comments');
+        if (response.ok) {
+            const comments = await response.json();
+            const countElement = document.getElementById('comment-count-' + blogId);
+            if (countElement) {
+                const numberElement = countElement.querySelector('.comment-number');
+                if (numberElement) {
+                    numberElement.textContent = comments.length;
+                }
+            }
+        }
+    } catch (error) {
+        console.error('Error loading comment count:', error);
+    }
 }
 
 // Update load more button
