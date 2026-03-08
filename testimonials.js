@@ -53,37 +53,38 @@ async function loadTestimonials() {
     const container = document.querySelector(TESTIMONIALS_CONTAINER);
     
     if (!container) {
-        console.warn('Testimonials container not found');
+        console.warn('⚠️ Testimonials container not found');
         return;
     }
     
     try {
-        console.log('📥 Fetching testimonials from:', `${API_URL}/testimonials?limit=${TESTIMONIALS_LIMIT}`);
+        const url = `${API_URL}/testimonials?limit=${TESTIMONIALS_LIMIT}`;
+        console.log('📥 Fetching testimonials from Railway...');
         
-        const response = await fetch(`${API_URL}/testimonials?limit=${TESTIMONIALS_LIMIT}`, {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 second timeout
+        
+        const response = await fetch(url, {
             method: 'GET',
             headers: {
                 'Accept': 'application/json',
-            }
+            },
+            signal: controller.signal
         });
         
-        console.log('📡 Response status:', response.status, response.statusText);
+        clearTimeout(timeoutId);
+        console.log('📡 Response status:', response.status);
         
         if (!response.ok) {
-            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-        }
-        
-        const testimonials = await response.json();
-        console.log('📦 Received testimonials:', testimonials);
-        
-        if (!Array.isArray(testimonials)) {
-            console.warn('⚠️ Response is not an array:', typeof testimonials);
+            console.warn(`⚠️ API returned status ${response.status}, keeping default testimonials`);
             return;
         }
         
-        if (testimonials.length === 0) {
-            console.log('⚠️ No testimonials available yet');
-            // Keep the default testimonials
+        const testimonials = await response.json();
+        console.log(`📦 Received ${testimonials.length} testimonials`);
+        
+        if (!Array.isArray(testimonials) || testimonials.length === 0) {
+            console.log('ℹ️ No published testimonials from API, keeping defaults');
             return;
         }
         
@@ -93,34 +94,33 @@ async function loadTestimonials() {
                 try {
                     return createTestimonialCard(testimonial);
                 } catch (err) {
-                    console.error('Error creating card for testimonial:', testimonial, err);
+                    console.error('Error creating card:', err);
                     return '';
                 }
             })
-            .filter(html => html !== '') // Remove failed cards
+            .filter(html => html.trim() !== '')
             .join('');
         
-        if (html) {
+        if (html.trim()) {
             container.innerHTML = html;
-            console.log(`✅ Successfully loaded and displayed ${testimonials.length} testimonials`);
-        } else {
-            console.warn('⚠️ No testimonial cards could be created');
+            console.log(`✅ Loaded ${testimonials.length} real testimonials from API`);
         }
         
     } catch (error) {
-        console.error('❌ Error loading testimonials:', error);
-        // Show error message but keep page functional
-        container.innerHTML = `<div style="text-align: center; padding: 40px; color: #999;">Unable to load testimonials - using default content</div>`;
+        if (error.name === 'AbortError') {
+            console.warn('⚠️ Testimonials request timed out, keeping default testimonials');
+        } else {
+            console.warn('⚠️ Error loading testimonials:', error.message);
+        }
+        // Don't show error - just keep the default testimonials
     }
 }
 
-// Load testimonials when page is ready
+// Load testimonials when DOM is ready
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-        setTimeout(loadTestimonials, 100); // Small delay to ensure DOM is ready
-    });
+    document.addEventListener('DOMContentLoaded', loadTestimonials);
 } else {
-    setTimeout(loadTestimonials, 100); // Small delay to ensure DOM is ready
+    loadTestimonials();
 }
 
 // Optional: Auto-refresh testimonials every 5 minutes
