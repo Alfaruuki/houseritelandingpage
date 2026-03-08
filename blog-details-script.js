@@ -82,6 +82,25 @@ async function loadBlogDetails() {
     }
 }
 
+// Format blog content by converting newlines to proper paragraphs
+function formatBlogContent(content) {
+    if (!content) return '';
+    
+    // If content is already HTML with tags, return as-is
+    if (content.includes('<p') || content.includes('<br') || content.includes('<h')) {
+        return content;
+    }
+    
+    // Split by double newlines (paragraphs) and single newlines (line breaks)
+    const paragraphs = content.split(/\n\n+/).filter(p => p.trim());
+    
+    return paragraphs.map(para => {
+        // Split paragraph by single newlines and wrap in <p> with <br>
+        const lines = para.split('\n').map(line => line.trim()).filter(line => line);
+        return `<p>${lines.join('<br>')}</p>`;
+    }).join('');
+}
+
 // Render blog details
 function renderBlogDetail(blog, blogId) {
     const headerContent = document.getElementById('headerContent');
@@ -105,6 +124,9 @@ function renderBlogDetail(blog, blogId) {
         </div>
     `;
     
+    // Format the blog content properly
+    const formattedContent = formatBlogContent(blog.content);
+    
     // Update content with featured image and body
     const contentHTML = `
         <a href="blog.html" class="back-button"><i class="fas fa-arrow-left"></i> Back to Blog</a>
@@ -112,7 +134,7 @@ function renderBlogDetail(blog, blogId) {
         ${blog.featured_image ? `<img src="${blog.featured_image}" alt="${blog.title}" class="blog-detail-image" onerror="this.style.display='none'">` : ''}
         
         <div class="blog-detail-body">
-            ${blog.content}
+            ${formattedContent}
         </div>
         
         <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
