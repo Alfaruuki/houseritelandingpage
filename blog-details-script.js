@@ -1,5 +1,5 @@
 // Blog Details Script
-const API_BASE = 'https://houseapp-871194659701.europe-west1.run.app/api/v1';
+const API_BASE = 'https://houseriteapp-main-backend-production.up.railway.app/api/v1';
 
 // Get blog ID from URL
 function getBlogIdFromURL() {
@@ -52,10 +52,19 @@ async function loadBlogDetails() {
     try {
         console.log('📥 Loading blog details for ID:', blogId);
         
-        const response = await fetch(`${API_BASE}/blogs/${blogId}`);
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000);
+        
+        const response = await fetch(`${API_BASE}/blogs/${blogId}`, {
+            signal: controller.signal
+        });
+        
+        clearTimeout(timeoutId);
         
         if (!response.ok) {
-            throw new Error(`Failed to load blog: ${response.status}`);
+            console.warn(`⚠️ Failed to load blog: ${response.status}`);
+            showError('Blog not found or could not be loaded.');
+            return;
         }
         
         const blog = await response.json();

@@ -14,10 +14,18 @@ async function loadBlogs() {
         
         console.log('📥 Loading blogs from database...');
         
-        const response = await fetch('https://houseapp-871194659701.europe-west1.run.app/api/v1/blogs?limit=100');
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000);
+        
+        const response = await fetch('https://houseriteapp-main-backend-production.up.railway.app/api/v1/blogs?limit=100', {
+            signal: controller.signal
+        });
+        
+        clearTimeout(timeoutId);
         
         if (!response.ok) {
-            throw new Error(`Failed to fetch blogs: ${response.status}`);
+            console.warn(`⚠️ Failed to fetch blogs: ${response.status}, keeping defaults`);
+            return;
         }
         
         allBlogs = await response.json();
@@ -142,7 +150,7 @@ function renderBlogCards(blogGrid, blogs) {
 // Load comment count for a blog
 async function loadCommentCount(blogId) {
     try {
-        const response = await fetch('https://houseapp-871194659701.europe-west1.run.app/api/v1/blogs/' + blogId + '/comments');
+        const response = await fetch('https://houseriteapp-main-backend-production.up.railway.app/api/v1/blogs/' + blogId + '/comments');
         if (response.ok) {
             const comments = await response.json();
             const countElement = document.getElementById('comment-count-' + blogId);

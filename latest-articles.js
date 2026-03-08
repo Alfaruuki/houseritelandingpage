@@ -1,14 +1,22 @@
 // Fetch and display latest articles on homepage
-const API_BASE = 'https://houseapp-871194659701.europe-west1.run.app/api/v1';
+const API_BASE = 'https://houseriteapp-main-backend-production.up.railway.app/api/v1';
 
 async function loadLatestArticles() {
     try {
         console.log('📥 Loading latest articles for homepage...');
         
-        const response = await fetch(`${API_BASE}/blogs?limit=3`);
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000);
+        
+        const response = await fetch(`${API_BASE}/blogs?limit=3`, {
+            signal: controller.signal
+        });
+        
+        clearTimeout(timeoutId);
         
         if (!response.ok) {
-            throw new Error(`Failed to fetch articles: ${response.status}`);
+            console.warn(`⚠️ Failed to fetch articles: ${response.status}, keeping defaults`);
+            return;
         }
         
         const articles = await response.json();
@@ -22,7 +30,11 @@ async function loadLatestArticles() {
         renderLatestArticles(latestArticles);
         
     } catch (error) {
-        console.error('❌ Error loading articles:', error);
+        if (error.name === 'AbortError') {
+            console.warn('⚠️ Articles request timed out, keeping defaults');
+        } else {
+            console.warn('⚠️ Error loading articles:', error.message);
+        }
         // Keep the default articles if API fails
     }
 }
