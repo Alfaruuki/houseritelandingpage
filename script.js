@@ -139,8 +139,8 @@ const countOnScroll = () => {
 
 window.addEventListener('scroll', countOnScroll);
 
-/* Fetch Real-Time Stats from Cloud Run API */
-const CLOUD_RUN_API_URL = 'https://houseapp-871194659701.europe-west1.run.app';
+/* Fetch Real-Time Stats from Railway API */
+const CLOUD_RUN_API_URL = 'https://houseriteapp-main-backend-production.up.railway.app';
 
 const fetchAndDisplayStats = async () => {
     try {

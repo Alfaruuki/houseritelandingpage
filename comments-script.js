@@ -1,5 +1,5 @@
 // Comments System with Database Integration
-const API_BASE = 'https://houseapp-871194659701.europe-west1.run.app/api/v1';
+const API_BASE = 'https://houseriteapp-main-backend-production.up.railway.app/api/v1';
 
 // Get unique user identifier (using fingerprint approach)
 function getUserIdentifier() {

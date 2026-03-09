@@ -1,5 +1,5 @@
 // Newsletter subscription script
-const NEWSLETTER_API = 'https://houseapp-871194659701.europe-west1.run.app/api/v1/newsletter';
+const NEWSLETTER_API = 'https://houseriteapp-main-backend-production.up.railway.app/api/v1/newsletter';
 
 // Subscribe to newsletter
 async function subscribeNewsletter(event) {

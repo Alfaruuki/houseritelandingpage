@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "../houserite_app1-main"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../houserite-backend"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "Houserite-LandingPage"
+	}
+}

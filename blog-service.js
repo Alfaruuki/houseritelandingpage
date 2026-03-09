@@ -3,7 +3,7 @@
  * Fetches blog data from the backend API
  */
 
-const BLOG_API_BASE = 'https://houseapp-871194659701.europe-west1.run.app/api/v1';
+const BLOG_API_BASE = 'https://houseriteapp-main-backend-production.up.railway.app/api/v1';
 
 class BlogService {
     /**
