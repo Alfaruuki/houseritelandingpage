@@ -3,6 +3,10 @@
     {
       "source": "/feedback",
       "destination": "/feedback.html"
+    },
+    {
+      "source": "/property/:propertyId",
+      "destination": "/property.html"
     }
   ]
 }

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Houserite Property</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .property-preview {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+            display: none;
+        }
+
+        .property-preview.show {
+            display: block;
+        }
+
+        .property-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .property-details {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .property-details p {
+            margin-bottom: 8px;
+        }
+
+        .loading {
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-direction: column;
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #f8f9ff;
+        }
+
+        .error {
+            color: #e74c3c;
+            margin-bottom: 20px;
+            padding: 12px;
+            background: #fadbd8;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #999;
+            margin-top: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🏠</div>
+        <h1>Houserite Property</h1>
+        <p class="subtitle">Redirecting you to the property...</p>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+        </div>
+
+        <div class="error" id="error"></div>
+
+        <div class="property-preview" id="propertyPreview">
+            <div class="property-title" id="propertyTitle"></div>
+            <div class="property-details" id="propertyDetails"></div>
+        </div>
+
+        <div class="button-group" id="buttonGroup" style="display: none;">
+            <button class="btn btn-primary" id="openAppBtn">
+                📱 Open in Houserite App
+            </button>
+            <a class="btn btn-secondary" id="downloadBtn" href="https://play.google.com/store/apps/details?id=com.houserite.app" target="_blank">
+                ⬇️ Download Houserite App
+            </a>
+        </div>
+
+        <p class="note">If you don't have the Houserite app installed, click "Download" above.</p>
+    </div>
+
+    <script>
+        // Get property ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const path = window.location.pathname;
+        const propertyId = path.split('/property/')[1];
+
+        if (!propertyId) {
+            showError('Property ID not found. Invalid link.');
+            document.getElementById('loading').style.display = 'none';
+        } else {
+            // Try to fetch property details
+            fetchPropertyDetails(propertyId);
+            
+            // Attempt to open app after a short delay
+            setTimeout(() => {
+                attemptOpenApp(propertyId);
+            }, 1500);
+        }
+
+        function fetchPropertyDetails(propertyId) {
+            fetch(`https://houseriteapp-main-backend-production.up.railway.app/api/v1/properties/${propertyId}`)
+                .then(response => {
+                    if (response.ok) return response.json();
+                    throw new Error('Property not found');
+                })
+                .then(property => {
+                    displayPropertyPreview(property);
+                })
+                .catch(error => {
+                    console.log('Could not fetch property details:', error);
+                    // Don't show error - just continue with redirect
+                });
+        }
+
+        function displayPropertyPreview(property) {
+            const preview = document.getElementById('propertyPreview');
+            document.getElementById('propertyTitle').textContent = property.title || 'Property';
+            
+            let details = '';
+            if (property.price) {
+                details += `<p><strong>💰 Price:</strong> ₦${formatPrice(property.price)}</p>`;
+            }
+            if (property.location) {
+                details += `<p><strong>📍 Location:</strong> ${property.location}</p>`;
+            }
+            if (property.bedrooms) {
+                details += `<p><strong>🛏️ Bedrooms:</strong> ${property.bedrooms}</p>`;
+            }
+            if (property.bathrooms) {
+                details += `<p><strong>🚿 Bathrooms:</strong> ${property.bathrooms}</p>`;
+            }
+            if (property.amenities && property.amenities.length > 0) {
+                details += `<p><strong>✨ Amenities:</strong><br>`;
+                property.amenities.forEach(amenity => {
+                    details += `<span class="badge">${amenity}</span>`;
+                });
+                details += `</p>`;
+            }
+            
+            document.getElementById('propertyDetails').innerHTML = details;
+            preview.classList.add('show');
+        }
+
+        function formatPrice(price) {
+            return Number(price).toLocaleString('en-NG');
+        }
+
+        function attemptOpenApp(propertyId) {
+            // Check if on mobile
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            
+            if (!isMobile) {
+                // On web/desktop - show UI
+                showWebUI();
+                return;
+            }
+
+            // On mobile - try to open app
+            const appScheme = `houserite://property/${propertyId}`;
+            
+            // Try opening with timeout
+            const timeout = setTimeout(() => {
+                // App not installed or didn't open
+                showAppNotInstalledUI();
+            }, 2000);
+
+            // Try to open the app
+            window.location.href = appScheme;
+
+            // If we get here, clear timeout (app opened)
+            document.addEventListener('blur', () => {
+                clearTimeout(timeout);
+            });
+        }
+
+        function showWebUI() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('buttonGroup').style.display = 'flex';
+            document.querySelector('.subtitle').textContent = 'Open this property in the Houserite app';
+
+            document.getElementById('openAppBtn').addEventListener('click', () => {
+                const propertyId = window.location.pathname.split('/property/')[1];
+                window.location.href = `houserite://property/${propertyId}`;
+                
+                setTimeout(() => {
+                    showError('Houserite app is not installed. Please download it first.');
+                }, 2000);
+            });
+        }
+
+        function showAppNotInstalledUI() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('buttonGroup').style.display = 'flex';
+            document.querySelector('.subtitle').textContent = 'Download the Houserite app to view this property';
+        }
+
+        function showError(message) {
+            const errorEl = document.getElementById('error');
+            errorEl.textContent = message;
+            errorEl.classList.add('show');
+            document.getElementById('loading').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
