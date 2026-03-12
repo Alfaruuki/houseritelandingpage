@@ -1,6 +1,8 @@
 // Newsletter subscription script
 const NEWSLETTER_API = 'https://houseriteapp-main-backend-production.up.railway.app/api/v1/newsletter';
 
+console.log('📧 Newsletter script loaded');
+
 // Subscribe to newsletter
 async function subscribeNewsletter(event) {
     event.preventDefault();
@@ -11,10 +13,15 @@ async function subscribeNewsletter(event) {
     const submitBtn = form.querySelector('button[type="submit"]');
     const messageDiv = form.querySelector('.newsletter-message') || createMessageDiv(form);
     
-    if (!emailInput.value.trim()) {
+    if (!emailInput || !emailInput.value.trim()) {
         showMessage(messageDiv, 'Please enter your email', 'error');
         return;
     }
+    
+    const email = emailInput.value.trim();
+    const name = nameInput?.value?.trim() || null;
+    
+    console.log('📧 Attempting to subscribe:', { email, name });
     
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<i class="fas fa-spinner"></i> Subscribing...';
@@ -26,17 +33,20 @@ async function subscribeNewsletter(event) {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                email: emailInput.value.trim(),
-                name: nameInput?.value?.trim() || null
+                email: email,
+                name: name
             })
         });
         
-        if (!response.ok) {
-            const error = await response.json();
-            throw new Error(error.detail || 'Failed to subscribe');
-        }
+        console.log('📧 Response status:', response.status);
         
         const data = await response.json();
+        console.log('📧 Response data:', data);
+        
+        if (!response.ok) {
+            throw new Error(data.detail || `HTTP ${response.status}: Failed to subscribe`);
+        }
+        
         showMessage(messageDiv, '✅ Successfully subscribed! Check your email.', 'success');
         form.reset();
         
@@ -52,7 +62,7 @@ async function subscribeNewsletter(event) {
         showMessage(messageDiv, error.message || 'Failed to subscribe. Please try again.', 'error');
     } finally {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = 'Subscribe Now';
+        submitBtn.innerHTML = '<span>Subscribe</span><i class="fas fa-arrow-right"></i>';
     }
 }
 
