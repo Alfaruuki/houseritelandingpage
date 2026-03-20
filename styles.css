@@ -379,19 +379,43 @@ body {
 .users-avatars {
     display: flex;
     gap: -0.5rem;
+    position: relative;
+    width: 120px;
+    height: 45px;
 }
 
-.avatar {
-    width: 40px;
-    height: 40px;
+.users-avatars i {
+    font-size: 2.5rem;
+    color: var(--white);
+    background-color: var(--primary-color);
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
     border: 2px solid var(--white);
-    margin-left: -10px;
 }
 
-.avatar:first-child {
-    margin-left: 0;
+.users-avatars i:nth-child(1) {
+    left: 0;
+    z-index: 4;
+}
+
+.users-avatars i:nth-child(2) {
+    left: 28px;
+    z-index: 3;
+}
+
+.users-avatars i:nth-child(3) {
+    left: 56px;
+    z-index: 2;
+}
+
+.users-avatars i:nth-child(4) {
+    left: 84px;
+    z-index: 1;
 }
 
 .users-text span {
