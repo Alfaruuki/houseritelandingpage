@@ -368,3 +368,103 @@ if (newsletterForm) {
         }
     });
 }
+
+// Testimonials Carousel with Dot Indicators
+const testimonialsCarousel = document.getElementById('testimonialsCarousel');
+const testimonialsDots = document.getElementById('testimonialsDots');
+
+if (testimonialsCarousel && testimonialsDots) {
+    let currentIndex = 0;
+    const cards = testimonialsCarousel.querySelectorAll('.testimonial-card');
+    const totalCards = cards.length;
+    
+    // Only initialize if there are testimonials
+    if (totalCards > 0) {
+        // Create dots for each testimonial
+        for (let i = 0; i < totalCards; i++) {
+            const dot = document.createElement('button');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            testimonialsDots.appendChild(dot);
+        }
+        
+        const dots = testimonialsDots.querySelectorAll('.dot');
+        
+        function updateCarousel() {
+            const offset = -currentIndex * 100;
+            testimonialsCarousel.style.transform = `translateX(${offset}%)`;
+            
+            // Update dots to show which testimonial is active
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+        }
+        
+        function goToSlide(index) {
+            currentIndex = index % totalCards;
+            updateCarousel();
+        }
+        
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalCards;
+            updateCarousel();
+        }
+        
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalCards) % totalCards;
+            updateCarousel();
+        }
+        
+        // Touch/Swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        let isSwiping = false;
+        
+        testimonialsCarousel.parentElement.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            isSwiping = true;
+        }, false);
+        
+        testimonialsCarousel.parentElement.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (isSwiping) {
+                handleSwipe();
+                isSwiping = false;
+            }
+        }, false);
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            if (touchStartX - touchEndX > swipeThreshold) {
+                // Swiped left - go to next testimonial
+                nextSlide();
+            } else if (touchEndX - touchStartX > swipeThreshold) {
+                // Swiped right - go to previous testimonial
+                prevSlide();
+            }
+        }
+        
+        // Auto-rotate testimonials every 6 seconds (infinite loop through available testimonials)
+        let autoRotateInterval = setInterval(nextSlide, 6000);
+        
+        // Pause auto-rotate when user interacts, resume after 10 seconds of inactivity
+        [testimonialsCarousel.parentElement, testimonialsDots].forEach(element => {
+            element.addEventListener('click', () => {
+                clearInterval(autoRotateInterval);
+                autoRotateInterval = setInterval(nextSlide, 6000);
+            });
+            element.addEventListener('touchstart', () => {
+                clearInterval(autoRotateInterval);
+            });
+            element.addEventListener('touchend', () => {
+                setTimeout(() => {
+                    autoRotateInterval = setInterval(nextSlide, 6000);
+                }, 3000);
+            });
+        });
+        
+        // Initialize
+        updateCarousel();
+    }
+}
