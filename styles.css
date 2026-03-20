@@ -1186,6 +1186,10 @@ body {
     margin-top: 2rem;
 }
 
+#carouselDots {
+    display: none;
+}
+
 .carousel-dots .dot {
     width: 12px;
     height: 12px;
