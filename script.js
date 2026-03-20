@@ -1,3 +1,49 @@
+// Cookie Consent Management
+const cookieConsent = document.getElementById('cookieConsent');
+const acceptCookiesBtn = document.getElementById('acceptCookies');
+const rejectCookiesBtn = document.getElementById('rejectCookies');
+
+// Check if user has already made a choice
+function initCookieConsent() {
+    const cookieChoice = localStorage.getItem('cookieConsent');
+    
+    if (!cookieChoice) {
+        // Show banner if no choice has been made
+        cookieConsent.classList.remove('hidden');
+    } else {
+        // Hide banner if choice was already made
+        cookieConsent.classList.add('hidden');
+    }
+}
+
+// Handle accept cookies
+if (acceptCookiesBtn) {
+    acceptCookiesBtn.addEventListener('click', () => {
+        localStorage.setItem('cookieConsent', 'accepted');
+        cookieConsent.classList.add('hidden');
+        // Initialize analytics or other tracking scripts here
+        initializeTracking();
+    });
+}
+
+// Handle reject cookies
+if (rejectCookiesBtn) {
+    rejectCookiesBtn.addEventListener('click', () => {
+        localStorage.setItem('cookieConsent', 'rejected');
+        cookieConsent.classList.add('hidden');
+    });
+}
+
+// Initialize tracking function (add your analytics code here)
+function initializeTracking() {
+    // Add Google Analytics or other tracking code here
+    // This will only run if user accepts cookies
+    console.log('Tracking initialized');
+}
+
+// Initialize cookie consent on page load
+document.addEventListener('DOMContentLoaded', initCookieConsent);
+
 // Mobile Menu Toggle
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
