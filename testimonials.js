@@ -88,8 +88,9 @@ async function loadTestimonials() {
             return;
         }
         
-        // Build HTML for all testimonials
-        const html = testimonials
+        // Build HTML for all testimonials - only include those with valid data
+        const validTestimonials = testimonials.filter(t => t.feedback_text && t.name);
+        const html = validTestimonials
             .map(testimonial => {
                 try {
                     return createTestimonialCard(testimonial);
@@ -101,9 +102,14 @@ async function loadTestimonials() {
             .filter(html => html.trim() !== '')
             .join('');
         
-        if (html.trim()) {
+        if (html.trim() && validTestimonials.length > 0) {
             container.innerHTML = html;
-            console.log(`✅ Loaded ${testimonials.length} real testimonials from API`);
+            console.log(`✅ Loaded ${validTestimonials.length} real testimonials from API`);
+            
+            // Reinitialize carousel after loading new testimonials
+            reinitializeTestimonialsCarousel();
+        } else {
+            console.log('ℹ️ No valid testimonials found, keeping defaults');
         }
         
     } catch (error) {
@@ -123,5 +129,5 @@ if (document.readyState === 'loading') {
     loadTestimonials();
 }
 
-// Optional: Auto-refresh testimonials every 5 minutes
-setInterval(loadTestimonials, 5 * 60 * 1000);
+// Auto-refresh testimonials every 30 seconds to detect new ones
+setInterval(loadTestimonials, 30 * 1000);
