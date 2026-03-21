@@ -1629,10 +1629,12 @@ body {
 }
 
 .footer-wrapper {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 3rem;
     margin-bottom: 3rem;
+    justify-content: space-between;
+    width: 100%;
 }
 
 .footer-section h4 {
