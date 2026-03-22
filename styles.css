@@ -123,6 +123,30 @@ body {
     border-radius: 2px;
 }
 
+.nav-menu.active {
+    display: flex !important;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 1rem 0;
+    gap: 0;
+}
+
+.nav-menu.active li {
+    padding: 0.75rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    width: 100%;
+}
+
+.nav-menu.active li:last-child {
+    border-bottom: none;
+}
+
 /* Hero Section */
 .hero {
     padding: 4rem 2rem;
