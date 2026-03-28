@@ -1779,11 +1779,6 @@ ul.social-links {
   height: 100%;
 }
 
-.example-2 .icon-content a[data-social="whatsapp"] .filled,
-.example-2 .icon-content a[data-social="whatsapp"] ~ .tooltip {
-  background-color: #128c7e;
-}
-
 .example-2 .icon-content a[data-social="facebook"] .filled,
 .example-2 .icon-content a[data-social="facebook"] ~ .tooltip {
   background-color: #3b5998;
